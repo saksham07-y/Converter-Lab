@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8"><script>(function(){var p=location.pathname;if(p==="/index.html"){location.replace("/"+location.search+location.hash);return;}if(/\.html$/i.test(p)){location.replace("/404.html");}})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Converter Lab by Arcar</title>
+<meta name="description" content="Converter Lab is built and maintained by Arcar: free file converters and editing tools that run in your browser.">
+<link rel="canonical" href="https://converterlab.me/owner/">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --snap-ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --lock-ease: cubic-bezier(0.22, 1.38, 0.36, 1);
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            background: #050507;
+            color: #FFFFFF;
+            overflow: hidden;
+            font-family: 'Space Grotesk', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Subtle dark cyber grid */
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(226, 232, 240, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, #000 28%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, #000 28%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* Ambient radial glow */
+        .ambient-glow {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle 420px at 50% 50%, rgba(226, 232, 240, 0.09), transparent 70%),
+                radial-gradient(circle 560px at 50% 54%, rgba(100, 116, 139, 0.08), transparent 75%);
+            pointer-events: none;
+            transition: transform 0.9s var(--snap-ease), opacity 0.6s ease;
+        }
+
+        /* Central kinetic stage */
+        .lock-stage {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(2.2rem, 6vw, 4.25rem) clamp(2.2rem, 7vw, 5.25rem);
+            text-decoration: none;
+            user-select: none;
+            outline: none;
+        }
+
+        /* Corner reticle brackets */
+        .bracket {
+            position: absolute;
+            width: clamp(18px, 3vw, 28px);
+            height: clamp(18px, 3vw, 28px);
+            border-color: rgba(226, 232, 240, 0.85);
+            border-style: solid;
+            border-width: 0;
+            opacity: 0;
+            transition:
+                transform 0.65s var(--lock-ease),
+                opacity 0.35s ease,
+                border-color 0.35s ease,
+                filter 0.35s ease;
+            filter: drop-shadow(0 0 10px rgba(226, 232, 240, 0.25));
+        }
+
+        .bracket-tl {
+            top: 0; left: 0;
+            border-top-width: 2px; border-left-width: 2px;
+            transform: translate(-28px, -24px);
+        }
+        .bracket-tr {
+            top: 0; right: 0;
+            border-top-width: 2px; border-right-width: 2px;
+            transform: translate(28px, -24px);
+        }
+        .bracket-bl {
+            bottom: 0; left: 0;
+            border-bottom-width: 2px; border-left-width: 2px;
+            transform: translate(-28px, 24px);
+        }
+        .bracket-br {
+            bottom: 0; right: 0;
+            border-bottom-width: 2px; border-right-width: 2px;
+            transform: translate(28px, 24px);
+        }
+
+        /* Locking bolts along horizontal rails */
+        .bolt {
+            position: absolute;
+            top: 50%;
+            width: 10px;
+            height: 2px;
+            background: linear-gradient(90deg, #FFFFFF, #94A3B8);
+            opacity: 0;
+            transition: transform 0.6s var(--lock-ease), opacity 0.3s ease;
+        }
+        .bolt-l { left: -4px; transform: translate(-34px, -50%); }
+        .bolt-r { right: -4px; transform: translate(34px, -50%); }
+
+        /* Title & byline kinetic typography */
+        .title-text {
+            font-size: clamp(2.25rem, 7.6vw, 5.75rem);
+            line-height: 1.02;
+            letter-spacing: -0.035em;
+            font-weight: 700;
+            background: linear-gradient(125deg, #FFFFFF 0%, #E2E8F0 52%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(14px) scale(0.96);
+            transition: transform 0.7s var(--snap-ease), opacity 0.45s ease, letter-spacing 0.7s var(--snap-ease);
+        }
+
+        .byline-wrap {
+            margin-top: clamp(0.75rem, 2vw, 1.25rem);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(0.8rem, 1.8vw, 1.05rem);
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #94A3B8;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: transform 0.65s var(--snap-ease) 0.08s, opacity 0.45s ease 0.08s;
+        }
+
+        .byline-rail {
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.75), transparent);
+            transition: width 0.75s var(--snap-ease) 0.14s;
+        }
+
+        /* Clickable title link feedback */
+        .title-link {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .title-link::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFFFFF, transparent);
+            box-shadow: 0 0 12px rgba(226, 232, 240, 0.65);
+            transform: translateX(-50%);
+            transition: width 0.35s var(--snap-ease);
+        }
+
+        .title-link:hover .title-text,
+        .title-link:focus-visible .title-text {
+            color: inherit;
+            -webkit-text-fill-color: transparent;
+            filter: none;
+        }
+
+        .title-link:hover::after,
+        .title-link:focus-visible::after {
+            width: 100%;
+        }
+
+        /* Blinking minimalist back button */
+        .back-btn {
+            position: fixed;
+            top: clamp(1.25rem, 3.5vw, 2rem);
+            left: clamp(1.25rem, 3.5vw, 2rem);
+            z-index: 20;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.65rem;
+            background: transparent;
+            border: 0;
+            color: rgba(226, 232, 240, 0.88);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            animation: soft-blink 2.2s ease-in-out infinite;
+            transition: color 0.25s ease, text-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .back-btn:hover,
+        .back-btn:focus-visible {
+            animation: none;
+            opacity: 1;
+            color: #FFFFFF;
+            text-shadow: 0 0 14px rgba(255, 255, 255, 0.55);
+            transform: translateX(-2px);
+            outline: none;
+        }
+
+        @keyframes soft-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.38; }
+        }
+
+        /* State: ENGAGED / LOCKED */
+        .is-locked .bracket {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+        .is-locked .bolt {
+            opacity: 0.9;
+            transform: translate(0, -50%);
+        }
+        .is-locked .title-text {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .is-locked .byline-wrap {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .is-locked .byline-rail {
+            width: clamp(24px, 5vw, 56px);
+        }
+
+        /* State: UNLOCKING (brief release before re-engaging) */
+        .is-unlocking .bracket-tl { transform: translate(-42px, -36px); opacity: 0.25; }
+        .is-unlocking .bracket-tr { transform: translate(42px, -36px); opacity: 0.25; }
+        .is-unlocking .bracket-bl { transform: translate(-42px, 36px); opacity: 0.25; }
+        .is-unlocking .bracket-br { transform: translate(42px, 36px); opacity: 0.25; }
+        .is-unlocking .bolt-l { transform: translate(-48px, -50%); opacity: 0; }
+        .is-unlocking .bolt-r { transform: translate(48px, -50%); opacity: 0; }
+        .is-unlocking .title-text {
+            opacity: 0.35;
+            letter-spacing: 0.03em;
+            transform: translateY(0) scale(0.985);
+        }
+        .is-unlocking .byline-rail { width: 0; }
+
+        .lock-stage:hover .bracket {
+            border-color: #FFFFFF;
+            filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.45));
+        }
+
+        .lock-stage:hover .bolt {
+            transform: translate(0, -50%) scaleX(1.25);
+        }
+
+        .lock-stage:hover .title-text {
+            transform: translateY(-2px) scale(1.015);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .bracket, .bolt, .title-text, .byline-wrap, .byline-rail, .ambient-glow, .back-btn {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body data-root="/" class="flex items-center justify-center">
+    <div class="cyber-grid" aria-hidden="true"></div>
+    <div id="ambient-glow" class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Minimalist Blinking Back Button -->
+    <button
+        type="button"
+        class="back-btn"
+        onclick="window.history.back()"
+        aria-label="Go back"
+    >← BACK</button>
+
+    <main id="lock-stage" class="lock-stage">
+        <!-- Reticle Brackets -->
+        <span class="bracket bracket-tl" aria-hidden="true"></span>
+        <span class="bracket bracket-tr" aria-hidden="true"></span>
+        <span class="bracket bracket-bl" aria-hidden="true"></span>
+        <span class="bracket bracket-br" aria-hidden="true"></span>
+
+        <!-- Locking Bolts -->
+        <span class="bolt bolt-l" aria-hidden="true"></span>
+        <span class="bolt bolt-r" aria-hidden="true"></span>
+
+        <!-- Clickable Central Text Link -->
+        <a
+            href="https://converterlab.arcar.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="title-link"
+            aria-label="Open Converter Lab by Arcar in a new tab"
+        >
+            <h1 class="title-text">Converter Lab</h1>
+            <p class="byline-wrap">
+                <span class="byline-rail" aria-hidden="true"></span>
+                <span>by Arcar</span>
+                <span class="byline-rail" aria-hidden="true"></span>
+            </p>
+        </a>
+    </main>
+
+    <script>
+        (function () {
+            const stage = document.getElementById('lock-stage');
+            const glow = document.getElementById('ambient-glow');
+            let cycleTimer = null;
+
+            function triggerLockCycle() {
+                clearTimeout(cycleTimer);
+
+                stage.classList.remove('is-locked');
+                stage.classList.add('is-unlocking');
+
+                cycleTimer = setTimeout(() => {
+                    stage.classList.remove('is-unlocking');
+                    stage.classList.add('is-locked');
+                }, 340);
+            }
+
+            // Subtle pointer parallax on the ambient glow
+            window.addEventListener('pointermove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 28;
+                const y = (e.clientY / window.innerHeight - 0.5) * 28;
+                glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+            }, { passive: true });
+
+            // Initial lock-in on load
+        requestAnimationFrame(() => {
+            setTimeout(triggerLockCycle, 120);
+        });
+
+        // Re-trigger the locking animation on hover while keeping text color unchanged
+        stage.addEventListener('pointerenter', () => {
+            triggerLockCycle();
+        });
+    })();
+    </script>
+</body>
+</html>

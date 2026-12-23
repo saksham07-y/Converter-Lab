@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(function(){var p=location.pathname;if(p==="/index.html"){location.replace("/"+location.search+location.hash);return;}if(/\.html$/i.test(p)){location.replace("/404.html");}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Live Image Conversion Demo | Converter Lab</title>
+<meta name="description" content="Try a real image-to-WebP conversion in your browser. See the original and converted image side by side; your file stays on your device.">
+<link rel="canonical" href="https://converterlab.me/demo/">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/demo.css">
+<script>try{var t=localStorage.getItem('oc-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body data-root="/">
+<a class="skip" href="#main">Skip to content</a>
+<header class="demo-header">
+<a class="logo" href="/"><img class="logo-mark" src="/images/logo.svg" alt="" width="26" height="26"><span><b>Converter</b> Lab</span></a>
+<nav class="demo-nav" aria-label="Main"><a href="/">Home</a><a href="/tools/image-converter/">Image Converter</a></nav>
+</header>
+<main class="page demo-page" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Live demo</span></li></ol></nav>
+<section class="demo-intro">
+<p class="demo-kicker">Interactive walkthrough</p>
+<h1 class="tt">Convert an image to WebP, live</h1>
+<p class="lead">Try the sample image or choose one of your own. The conversion and preview happen in your browser; your image is not uploaded.</p>
+</section>
+<section class="demo-lab card pad" aria-label="Live image conversion">
+<div class="demo-controls">
+<label class="demo-field" for="demoFile"><span>1. Choose an image</span><input id="demoFile" type="file" accept="image/*"></label>
+<label class="demo-field" for="demoQuality"><span class="demo-quality">2. Set WebP quality <output id="qualityValue" for="demoQuality">82%</output></span><input id="demoQuality" type="range" min="30" max="100" value="82"></label>
+</div>
+<div class="demo-previews">
+<figure class="demo-preview">
+<figcaption><span class="demo-step-number">1</span> Original image</figcaption>
+<div class="demo-preview-frame"><img id="sourcePreview" src="/demo/sample-landscape.svg" alt="Original sample landscape illustration"></div>
+<p id="sourceDetails">Loading image...</p>
+</figure>
+<figure class="demo-preview">
+<figcaption><span class="demo-step-number">2</span> WebP result</figcaption>
+<div class="demo-preview-frame"><img id="outputPreview" alt="Converted WebP preview" hidden><div id="outputEmpty" class="demo-empty">Your converted image will appear here.</div></div>
+<p id="outputDetails">No conversion yet.</p>
+</figure>
+</div>
+<div class="demo-toolbar">
+<button id="convertImage" class="btn btn-primary" type="button">Convert to WebP</button>
+<button id="useSample" class="btn" type="button">Use sample image</button>
+<a id="downloadImage" class="btn" href="#" download hidden>Download WebP</a>
+<p id="demoStatus" class="demo-status" role="status" aria-live="polite">Loading the sample image...</p>
+</div>
+</section>
+<section class="steps3 demo-steps" aria-label="How the conversion works">
+<div class="card pad"><h2>1. Pick a picture</h2><p>Use the included landscape or choose an image from your device. The original preview shows what you selected.</p></div>
+<div class="card pad"><h2>2. Convert in your browser</h2><p>Set the quality and convert. The WebP preview is created locally, and the quality slider can be changed and tried again.</p></div>
+<div class="card pad"><h2>3. Preview and download</h2><p>Compare the result, check its dimensions and file size, then download the WebP file when it looks right.</p></div>
+</section>
+<section class="demo-cta">
+<p>This demo shows one simple conversion. The full image tool supports more formats, resizing, rotation and batch conversion.</p>
+<a class="btn" href="/tools/image-converter/">Open the full Image Converter</a>
+</section>
+</main>
+<footer class="demo-footer"><a href="/privacy/">Privacy</a> · Files are processed on your device.<p class="copyright">&copy; 2027 Arcar</p></footer>
+<script src="/js/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "_readme": "includeAllTools: true lists every distinct generated guide page (tools/<slug>/, aliases excluded) in sitemap-all-tools.xml. Set it to false to stop listing them. units/<category>/<pair>/ pages are not listed. Add a path to promote to put a specific page in sitemap-tools-core.xml.",
+  "promote": [],
+  "includeAllTools": true
+}
